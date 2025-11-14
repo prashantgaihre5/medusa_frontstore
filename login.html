@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Login – Luxury Haven</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="auth.js"></script>
+  <style>
+    /* ============================================
+   AUTHENTICATION PAGES CSS
+   Add this to your styles.css file
+   ============================================ */
+
+/* Auth Section */
+.auth-section {
+  padding: 120px 20px 100px;
+  min-height: calc(100vh - 200px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.auth-wrapper {
+  max-width: 520px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.auth-form-container {
+  background: var(--bg-secondary, #ffffff);
+  border-radius: 24px;
+  padding: 60px 50px;
+  box-shadow: 0 20px 60px rgba(11, 18, 32, 0.08);
+  border: 1px solid rgba(11, 18, 32, 0.06);
+}
+
+/* Auth Header */
+.auth-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.auth-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 38px;
+  font-weight: 600;
+  color: var(--text-primary, #0b1220);
+  margin-bottom: 12px;
+  letter-spacing: -0.5px;
+}
+
+.auth-subtitle {
+  font-size: 15px;
+  color: var(--text-muted, #666);
+  line-height: 1.6;
+}
+
+/* Form Styles */
+.auth-form {
+  margin-bottom: 32px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.form-group {
+  margin-bottom: 24px;
+}
+
+.form-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--text-primary, #0b1220);
+  margin-bottom: 10px;
+}
+
+.form-input {
+  width: 100%;
+  padding: 16px 20px;
+  font-size: 15px;
+  font-family: 'Inter', sans-serif;
+  color: var(--text-primary, #0b1220);
+  background: var(--bg-primary, #f8f8f8);
+  border: 2px solid rgba(11, 18, 32, 0.08);
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--accent-primary, #2b60ff);
+  background: var(--bg-secondary, #ffffff);
+  box-shadow: 0 0 0 4px rgba(43, 96, 255, 0.08);
+}
+
+.form-input::placeholder {
+  color: var(--text-muted, #999);
+}
+
+.form-hint {
+  display: block;
+  font-size: 12px;
+  color: var(--text-muted, #666);
+  margin-top: 6px;
+}
+
+/* Auth Button */
+.btn-auth {
+  width: 100%;
+  padding: 18px 32px;
+  font-size: 15px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Divider */
+.auth-divider {
+  text-align: center;
+  position: relative;
+  margin: 32px 0;
+}
+
+.auth-divider span {
+  background: var(--bg-secondary, #ffffff);
+  padding: 0 16px;
+  font-size: 13px;
+  color: var(--text-muted, #999);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  position: relative;
+  z-index: 1;
+}
+
+.auth-divider::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgba(11, 18, 32, 0.08);
+}
+
+/* Auth Footer */
+.auth-footer {
+  text-align: center;
+}
+
+.auth-footer p {
+  font-size: 14px;
+  color: var(--text-muted, #666);
+}
+
+.auth-link {
+  color: var(--accent-primary, #2b60ff);
+  font-weight: 600;
+  text-decoration: none;
+  transition: opacity 0.3s ease;
+}
+
+.auth-link:hover {
+  opacity: 0.8;
+  text-decoration: underline;
+}
+
+/* Error & Success Messages */
+.error-msg {
+  background: #fee;
+  border: 2px solid #fcc;
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 24px;
+  color: #c33;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.success-msg {
+  background: #efe;
+  border: 2px solid #cfc;
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 24px;
+  color: #060;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+  .auth-section {
+    padding: 80px 16px 60px;
+  }
+  
+  .auth-form-container {
+    padding: 40px 28px;
+    border-radius: 20px;
+  }
+  
+  .auth-title {
+    font-size: 32px;
+  }
+  
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  
+  .form-input {
+    padding: 14px 18px;
+  }
+  
+  .btn-auth {
+    padding: 16px 28px;
+  }
+}
+
+/* Dark Mode Support */
+[data-theme="dark"] .auth-form-container {
+  background: var(--bg-secondary, #1a1f2e);
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="dark"] .auth-title {
+  color: var(--text-primary, #ffffff);
+}
+
+[data-theme="dark"] .auth-subtitle {
+  color: var(--text-muted, #a0a8b0);
+}
+
+[data-theme="dark"] .form-label {
+  color: var(--text-primary, #ffffff);
+}
+
+[data-theme="dark"] .form-input {
+  background: var(--bg-primary, #0f1318);
+  border-color: rgba(255, 255, 255, 0.08);
+  color: var(--text-primary, #ffffff);
+}
+
+[data-theme="dark"] .form-input:focus {
+  background: var(--bg-secondary, #1a1f2e);
+  border-color: var(--accent-primary, #2b60ff);
+}
+
+[data-theme="dark"] .auth-divider span {
+  background: var(--bg-secondary, #1a1f2e);
+}
+
+[data-theme="dark"] .error-msg {
+  background: rgba(255, 50, 50, 0.1);
+  border-color: rgba(255, 50, 50, 0.3);
+  color: #ff6b6b;
+}
+
+[data-theme="dark"] .success-msg {
+  background: rgba(50, 255, 50, 0.1);
+  border-color: rgba(50, 255, 50, 0.3);
+  color: #51cf66;
+}
+  </style>
+</head>
+<body>
+  <!-- Announcement Bar
+  <div class="announcement-bar" id="announcement-bar">
+    <p>Free shipping on orders over $100 • Easy returns within 30 days</p>
+    <button class="announcement-close" onclick="closeAnnouncement()" aria-label="Close">×</button>
+  </div> -->
+
+  <!-- Navigation -->
+  <header class="site-header">
+    <div class="luxury-container">
+      <nav class="nav-wrapper">
+        <!-- Logo -->
+        <a href="index.html" class="logo-link">
+          <span class="logo-text">Luxury Haven</span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <div class="nav-links">
+          <a href="index.html" class="nav-link">Shop All</a>
+          <a href="index.html#categories" class="nav-link">Categories</a>
+          <a href="index.html#products" class="nav-link">Products</a>
+        </div>
+
+        <!-- Right Icons -->
+        <div class="nav-actions">
+          <button class="icon-btn" id="theme-toggle" aria-label="Toggle theme">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+            </svg>
+          </button>
+
+          <a href="cart.html" class="cart-btn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
+            <span class="cart-count" id="cart-count">0</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Auth Section -->
+    <section class="auth-section luxury-container">
+      <div class="auth-wrapper">
+        <!-- Login Form -->
+        <div id="login-form" class="auth-form-container">
+          <div class="auth-header">
+            <h1 class="auth-title">Welcome Back</h1>
+            <p class="auth-subtitle">Sign in to continue your shopping journey</p>
+          </div>
+          
+          <div id="login-error" class="error-msg" style="display:none"></div>
+          
+          <form onsubmit="handleLogin(event)" class="auth-form">
+            <div class="form-group">
+              <label class="form-label" for="login-email">Email Address</label>
+              <input 
+                type="email" 
+                id="login-email" 
+                class="form-input" 
+                placeholder="your@email.com"
+                required
+              />
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label" for="login-password">Password</label>
+              <input 
+                type="password" 
+                id="login-password" 
+                class="form-input" 
+                placeholder="Enter your password"
+                required
+              />
+            </div>
+            
+            <button type="submit" class="btn-primary btn-auth" id="login-btn">
+              Sign In
+            </button>
+          </form>
+          
+          <div class="auth-divider">
+            <span>or</span>
+          </div>
+          
+          <div class="auth-footer">
+            <p>Don't have an account? <a href="#" onclick="showRegisterForm(); return false;" class="auth-link">Create Account</a></p>
+          </div>
+        </div>
+
+        <!-- Register Form -->
+        <div id="register-form" class="auth-form-container" style="display:none">
+          <div class="auth-header">
+            <h1 class="auth-title">Create Account</h1>
+            <p class="auth-subtitle">Join our exclusive community</p>
+          </div>
+          
+          <div id="register-error" class="error-msg" style="display:none"></div>
+          <div id="register-success" class="success-msg" style="display:none"></div>
+          
+          <form onsubmit="handleRegister(event)" class="auth-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="register-firstname">First Name</label>
+                <input 
+                  type="text" 
+                  id="register-firstname" 
+                  class="form-input" 
+                  placeholder="John"
+                  required
+                />
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label" for="register-lastname">Last Name</label>
+                <input 
+                  type="text" 
+                  id="register-lastname" 
+                  class="form-input" 
+                  placeholder="Doe"
+                  required
+                />
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label" for="register-email">Email Address</label>
+              <input 
+                type="email" 
+                id="register-email" 
+                class="form-input" 
+                placeholder="your@email.com"
+                required
+              />
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label" for="register-password">Password</label>
+              <input 
+                type="password" 
+                id="register-password" 
+                class="form-input" 
+                placeholder="Minimum 8 characters"
+                minlength="8"
+                required
+              />
+              <small class="form-hint">Must be at least 8 characters</small>
+            </div>
+            
+            <button type="submit" class="btn-primary btn-auth" id="register-btn">
+              Create Account
+            </button>
+          </form>
+          
+          <div class="auth-divider">
+            <span>or</span>
+          </div>
+          
+          <div class="auth-footer">
+            <p>Already have an account? <a href="#" onclick="showLoginForm(); return false;" class="auth-link">Sign In</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="luxury-container">
+      <!-- Newsletter Section -->
+      <div class="footer-newsletter">
+        <h3 class="newsletter-title">Join Our Community</h3>
+        <p class="newsletter-subtitle">Subscribe to receive exclusive offers and latest updates</p>
+        <form class="newsletter-form" onsubmit="return false;">
+          <input type="email" placeholder="Enter your email" class="newsletter-input" required />
+          <button type="submit" class="newsletter-btn">Subscribe</button>
+        </form>
+      </div>
+
+      <!-- Footer Links -->
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4 class="footer-heading">Shop</h4>
+          <a href="index.html" class="footer-link">All Products</a>
+          <a href="index.html#categories" class="footer-link">Categories</a>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-heading">Company</h4>
+          <a href="#" class="footer-link">About Us</a>
+          <a href="#" class="footer-link">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-heading">Support</h4>
+          <a href="#" class="footer-link">Shipping & Returns</a>
+          <a href="#" class="footer-link">FAQ</a>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-heading">Legal</h4>
+          <a href="#" class="footer-link">Privacy Policy</a>
+          <a href="#" class="footer-link">Terms of Service</a>
+        </div>
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        <div class="social-links">
+          <a href="#" class="social-link" aria-label="Instagram">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+          </a>
+          <a href="#" class="social-link" aria-label="Facebook">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+            </svg>
+          </a>
+        </div>
+        <p class="copyright">© <span id="year"></span> Luxury Haven. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Theme toggle
+    document.addEventListener('DOMContentLoaded', function() {
+      const themeToggle = document.getElementById('theme-toggle');
+      if (themeToggle) {
+        themeToggle.addEventListener('click', function() {
+          const current = document.documentElement.getAttribute('data-theme');
+          const next = current === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          localStorage.setItem('lux_theme', next);
+        });
+        
+        // Load saved theme
+        const saved = localStorage.getItem('lux_theme');
+        if (saved) {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      }
+      
+      // Close announcement
+      const announcementClosed = localStorage.getItem('lux_announcement_closed');
+      if (announcementClosed === 'true') {
+        const bar = document.getElementById('announcement-bar');
+        if (bar) bar.style.display = 'none';
+      }
+      
+      // Set year
+      const yearEl = document.getElementById('year');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+    });
+    
+    function closeAnnouncement() {
+      const bar = document.getElementById('announcement-bar');
+      if (bar) {
+        bar.style.display = 'none';
+        localStorage.setItem('lux_announcement_closed', 'true');
+      }
+    }
+  </script>
+</body>
+</html>
